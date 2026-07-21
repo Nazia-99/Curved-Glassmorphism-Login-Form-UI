@@ -1,0 +1,847 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#191c24,#050505);
+    overflow:hidden;
+}
+
+
+/* =========================
+        CONTAINER
+========================= */
+
+.container{
+    position:relative;
+}
+
+
+.login-box{
+
+    position:relative;
+
+    width:530px;
+
+    padding:165px 42px 60px;
+
+
+    background:
+    rgba(18,20,30,.58);
+
+
+    backdrop-filter:blur(30px);
+
+    -webkit-backdrop-filter:blur(30px);
+
+    isolation:isolate;
+
+    border:1px solid rgba(255,255,255,.35);
+
+
+    border-radius:220px 0 170px 0;
+
+
+    box-shadow:
+
+    0 25px 45px rgba(0,0,0,.35),
+
+    inset 0 0 25px rgba(255,255,255,.15);
+
+    transition: all 0.4s ease-in-out;
+
+
+}
+.login-box:hover{
+    transform:
+
+    translateY(-4px)
+
+    scale(1.01);
+
+    transition:.45s;
+
+    box-shadow:
+
+    0 70px 100px rgba(0,0,0,.60),
+
+    inset 0 1px rgba(255,255,255,.52),
+
+    inset 0 0 100px rgba(255,255,255,.23);
+}
+
+
+
+/* =========================
+      GLASS BORDER
+========================= */
+
+.login-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    padding:1.2px;
+
+    border-radius:inherit;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,.40),
+        rgba(255,255,255,.08),
+        rgba(255,255,255,.30)
+    );
+
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+
+    pointer-events:none;
+
+    opacity:.9;
+
+    z-index:5;
+}
+
+
+
+/* =========================
+      INNER GLASS
+========================= */
+
+.login-box::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    pointer-events:none;
+
+
+    background:
+
+    linear-gradient(
+        180deg,
+        rgba(255,255,255,.08),
+        transparent 18%
+    ),
+
+
+    linear-gradient(
+        90deg,
+        rgba(255,255,255,.03),
+        transparent 30%,
+        transparent 70%,
+        rgba(255,255,255,.03)
+    );
+
+
+    mix-blend-mode:screen;
+
+    z-index:4;
+
+}
+
+
+
+
+
+/* =========================
+      BOTTOM GLOW
+========================= */
+
+
+.login-box .bottom-light{
+
+
+    position:absolute;
+
+    left:-70px;
+
+    bottom:-70px;
+
+
+    width:220px;
+
+    height:220px;
+
+
+    border-radius:50%;
+
+
+    background:
+
+    radial-gradient(
+        circle,
+        rgba(255,180,80,.10),
+        transparent 72%
+    );
+
+
+    filter:blur(60px);
+
+
+    pointer-events:none;
+
+}
+
+
+
+
+
+/* =========================
+      NOISE
+========================= */
+
+
+.login-box .noise{
+
+
+    position:absolute;
+
+    inset:0;
+
+
+    border-radius:inherit;
+
+
+    opacity:.035;
+
+
+    pointer-events:none;
+
+
+    background-image:
+
+    radial-gradient(circle,#fff 1px,transparent 1px);
+
+
+    background-size:9px 9px;
+
+
+    mix-blend-mode:overlay;
+
+}
+
+
+
+
+
+/* =========================
+      EDGE SHINE
+========================= */
+
+
+.login-box .edge{
+
+
+    position:absolute;
+
+    inset:0;
+
+
+    border-radius:inherit;
+
+
+    pointer-events:none;
+
+
+    box-shadow:
+
+
+    inset 0 1px 0 rgba(255,255,255,.18),
+
+
+    inset 0 -1px 0 rgba(255,255,255,.04),
+
+
+    inset 1px 0 rgba(255,255,255,.06),
+
+
+    inset -1px 0 rgba(255,255,255,.06);
+
+}
+
+
+/* =========================
+       PROFILE CIRCLE
+========================= */
+
+.profile{
+
+    position:absolute;
+
+    top:-1px;
+
+    left:80%;
+
+    transform:translateX(-50%);
+
+
+    width:190px;
+    height:190px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+    gap: 12px;
+
+    z-index:20;
+
+}
+
+
+
+
+
+/* =========================
+       user ICON
+========================= */
+
+
+.user{
+
+    width:120px;
+
+    height:120px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+    gap:20px;
+
+
+}
+.user span{
+
+    font-size:22px;
+
+
+    letter-spacing:1px;
+
+    color:#d5d5d5;
+
+    text-transform:uppercase;
+
+}
+
+
+.user i{
+
+    font-size:50px;
+
+    color:#eee;
+
+    filter:
+
+    drop-shadow(0 5px 8px rgba(0,0,0,.4));
+
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+
+/* =========================
+          FORM
+========================= */
+
+form{
+
+    width:100%;
+
+}
+
+
+
+/* =========================
+        INPUT
+========================= */
+
+
+.input-box{
+
+    display:flex;
+
+    align-items:center;
+
+
+    gap:18px;
+
+
+    height:65px;
+
+
+    border-bottom:
+
+    2px solid rgba(255,255,255,.5);
+
+
+    margin-bottom:22px;
+
+
+    transition:.35s;
+
+}
+
+
+
+.input-box i{
+
+    width:28px;
+
+    font-size:22px;
+
+    color:#eee;
+
+    text-align:center;
+
+}
+
+
+
+.input-box input{
+
+
+    width:100%;
+
+    height:100%;
+
+
+    border:none;
+
+    outline:none;
+
+
+    background:transparent;
+
+
+    color:white;
+
+
+    font-size:22px;
+
+}
+
+
+
+.input-box input::placeholder{
+
+    color:rgba(255,255,255,.65);
+
+    font-size:18px;
+
+}
+
+
+
+/* focus */
+
+.input-box:focus-within{
+
+    border-color:white;
+
+}
+
+
+.input-box:focus-within i{
+
+    color:white;
+
+}
+
+
+
+
+/* =========================
+       OPTIONS
+========================= */
+
+
+.options{
+
+
+    margin:35px 0 45px;
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+
+.options label{
+
+
+    display:flex;
+
+    align-items:center;
+
+
+    gap:10px;
+
+
+    color:white;
+
+
+    font-size:17px;
+
+}
+
+
+
+.options input{
+
+    width:18px;
+
+    height:18px;
+
+    accent-color:#fff;
+
+}
+
+
+
+.options a{
+
+
+    color:rgba(255,255,255,.75);
+
+
+    text-decoration:none;
+
+
+    font-style:italic;
+
+
+    transition:.3s;
+
+}
+
+
+.options a:hover{
+
+    color:white;
+
+}
+
+
+
+
+/* =========================
+       BUTTON
+========================= */
+
+
+button{
+
+    position:relative;
+
+    width:100%;
+    height:74px;
+
+    border:none;
+
+    cursor:pointer;
+
+
+    background:
+
+    rgba(255,255,255,.18);
+
+
+    letter-spacing:2px;
+
+
+    box-shadow:
+
+
+    0 20px 45px rgba(0,0,0,.55),
+
+    0 0 25px rgba(255,255,255,.18);
+
+
+    color:rgb(213, 213, 213);
+
+
+    font-size:30px;
+
+
+
+    text-transform:uppercase;
+
+
+    border-radius:0 0 90px 0;
+
+
+    overflow:hidden;
+
+
+    isolation:isolate;
+
+    transition:.45s ease;
+
+
+}
+
+
+
+/* SAME GLASS BORDER AS LOGIN BOX */
+
+button::before{
+
+    content:"";
+
+
+    position:absolute;
+
+    inset:0;
+
+
+    padding:1.2px;
+
+
+    border-radius:inherit;
+
+
+    background:
+
+    linear-gradient(
+
+        135deg,
+
+        rgba(255,255,255,.40),
+
+        rgba(255,255,255,.08),
+
+        rgba(255,255,255,.30)
+
+    );
+
+
+    -webkit-mask:
+
+        linear-gradient(#000 0 0) content-box,
+
+        linear-gradient(#000 0 0);
+
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+
+    pointer-events:none;
+
+
+    opacity:1;
+
+
+}
+
+
+
+/* SAME INNER GLASS REFLECTION */
+
+button::after{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    inset:0;
+
+
+    border-radius:inherit;
+
+
+    pointer-events:none;
+
+
+    background:
+
+
+    linear-gradient(
+
+        180deg,
+
+        rgba(255,255,255,.08),
+
+        transparent 25%
+
+    ),
+
+
+    linear-gradient(
+
+        90deg,
+
+        rgba(255,255,255,.03),
+
+        transparent 35%,
+
+        transparent 70%,
+
+        rgba(255,255,255,.03)
+
+    );
+
+
+    mix-blend-mode:screen;
+
+
+}
+
+
+
+/* HOVER */
+
+button:hover{
+
+
+    background:
+
+    rgba(255,255,255,.18);
+
+
+    letter-spacing:6px;
+
+
+    box-shadow:
+
+
+    0 20px 45px rgba(0,0,0,.55),
+
+    0 0 25px rgba(255,255,255,.18);
+
+
+}
+
+
+
+button:active{
+
+    transform:scale(.97);
+
+}
+
+
+
+/* =========================
+        RESPONSIVE
+========================= */
+
+
+@media(max-width:600px){
+
+
+.login-box{
+
+
+    width:92vw;
+
+
+    padding:140px 28px 45px;
+
+
+    border-radius:160px 0 120px 0;
+
+}
+
+
+
+.profile{
+
+
+    width:150px;
+
+    height:150px;
+
+
+    top:-65px;
+
+}
+
+
+
+.camera i{
+
+    font-size:56px;
+
+}
+
+
+
+.input-box{
+
+    height:58px;
+
+}
+
+
+
+.input-box input{
+
+    font-size:18px;
+
+}
+
+
+
+.options{
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+
+
+button{
+
+    height:65px;
+
+    font-size:22px;
+
+}
+
+
+}
